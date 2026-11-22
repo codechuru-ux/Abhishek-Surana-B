@@ -1,7 +1,8 @@
 /*
  * Content that was hardcoded in the old frontend and is converted into
  * editable data by the redesign migration. Source files are listed in
- * docs/legacy-content.md (frontend repo). Nothing here is new information.
+ * docs/legacy-content.md (frontend repo). The biography and education leave out
+ * old claims that had no published source (see docs/ABOUT_SOURCES.md there).
  */
 import { createRequire } from "node:module";
 
@@ -14,21 +15,21 @@ export const LEGACY_ABOUT = {
   cadre: "IAS, Rajasthan cadre",
   batch: "2018",
   aboutContent: [
-    "Shri Abhishek Surana is an Indian Administrative Service officer of the Rajasthan cadre. He currently serves as District Collector &amp; District Magistrate of Churu, Rajasthan. Public professional and government-linked records identify him as a Rajasthan-cadre IAS officer with administrative experience across the state.",
-    "He completed his Bachelor of Technology in Electrical Engineering from the Indian Institute of Technology Delhi. His public profile records this education from 2008 to 2011, alongside involvement in student and social initiatives including NSS and other technical and innovation-oriented activities.",
-    "Before entering the civil services, he worked in the private sector, including experience associated with investment banking. He returned to India to pursue the Civil Services Examination — securing All India Rank 10 in 2017, along with Rank 2 in the Indian Forest Service examination.",
-    "Since joining the IAS, he has served in several administrative roles across Rajasthan — including Bikaner, Chomu, Abu Road, Jodhpur and Jaipur — before taking charge as District Collector &amp; District Magistrate of Churu. His tenure here has centered on education, technology, innovation, sustainability and public-service delivery.",
+    "Shri Abhishek Surana is an Indian Administrative Service officer of the Rajasthan cadre. He currently serves as District Collector &amp; District Magistrate of Churu, Rajasthan.",
+    "He completed his Bachelor of Technology in Electrical Engineering from the Indian Institute of Technology Delhi.",
+    "Before entering the civil services, he worked in the private sector, including experience associated with investment banking. He returned to India to pursue the Civil Services Examination — securing All India Rank 10 in 2017.",
+    "Since joining the IAS, he has served in several administrative roles across Rajasthan — including Bikaner, Chomu, Mount Abu, Jodhpur and Jaipur — before taking charge as District Collector &amp; District Magistrate of Churu. His tenure here has centered on education, technology, innovation, sustainability and public-service delivery.",
   ]
     .map((paragraph) => `<p>${paragraph}</p>`)
     .join(""),
 };
 
 export const LEGACY_EDUCATION = [
-  { degree: "School Education", institution: "Central Academy, Bhilwara", year: "2003 – 2005" },
+  { degree: "School Education", institution: "Bhilwara", year: "" },
   {
     degree: "B.Tech, Electrical Engineering",
     institution: "Indian Institute of Technology Delhi",
-    year: "2008 – 2011",
+    year: "",
   },
 ];
 
