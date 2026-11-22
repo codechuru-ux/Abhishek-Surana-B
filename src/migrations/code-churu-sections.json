@@ -1,0 +1,629 @@
+[
+  {
+    "key": "code-churu-programmes",
+    "type": "cards",
+    "title": "Code Churu",
+    "data": {
+      "intro": "",
+      "items": [
+        {
+          "title": "Coding Bootcamp",
+          "subtitle": "",
+          "body": "",
+          "meta": "",
+          "image": {
+            "public_id": "static:/images/events/bootcamp.webp",
+            "secure_url": "/images/events/bootcamp.webp"
+          },
+          "people": []
+        },
+        {
+          "title": "EduHack Hackathon",
+          "subtitle": "",
+          "body": "",
+          "meta": "",
+          "image": {
+            "public_id": "static:/images/events/hackathon.webp",
+            "secure_url": "/images/events/hackathon.webp"
+          },
+          "people": []
+        },
+        {
+          "title": "Learning From Industry",
+          "subtitle": "",
+          "body": "",
+          "meta": "",
+          "image": {
+            "public_id": "static:/images/events/intrections.webp",
+            "secure_url": "/images/events/intrections.webp"
+          },
+          "people": []
+        },
+        {
+          "title": "Building Real Projects",
+          "subtitle": "",
+          "body": "",
+          "meta": "",
+          "image": {
+            "public_id": "static:/images/events/projects.webp",
+            "secure_url": "/images/events/projects.webp"
+          },
+          "people": []
+        },
+        {
+          "title": "Laptops for Students",
+          "subtitle": "",
+          "body": "",
+          "meta": "",
+          "image": {
+            "public_id": "static:/images/events/laptops.webp",
+            "secure_url": "/images/events/laptops.webp"
+          },
+          "people": []
+        }
+      ]
+    }
+  },
+  {
+    "key": "code-churu-startups",
+    "type": "cards",
+    "title": "Startups from the Code Churu bootcamp",
+    "data": {
+      "intro": "",
+      "items": [
+        {
+          "title": "MEET-AI",
+          "subtitle": "Smarter Meetings, Better Attendance",
+          "body": "MEET-AI is a professional online meeting platform that integrates video conferencing with advanced attendance management, participant tracking, scheduling, and secure collaboration features.",
+          "meta": "EdTech",
+          "image": {
+            "public_id": "static:/images/startups/meet-ai.webp",
+            "secure_url": "/images/startups/meet-ai.webp"
+          },
+          "people": [
+            {
+              "name": "Mohit Darji",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/mohit.webp",
+                "secure_url": "/images/Founders/mohit.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Fisto Up",
+          "subtitle": "Taking Local Products to Wider Markets",
+          "body": "Fisto Up is an e-commerce platform designed to enable local producers and artisans to promote and sell their products to a broader customer base.",
+          "meta": "Marketplace",
+          "image": {
+            "public_id": "static:/images/startups/FistoUp.webp",
+            "secure_url": "/images/startups/FistoUp.webp"
+          },
+          "people": [
+            {
+              "name": "Lakshmi Jangid",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/lakshmi.webp",
+                "secure_url": "/images/Founders/lakshmi.webp"
+              }
+            },
+            {
+              "name": "Tansukh",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/tanshuk.webp",
+                "secure_url": "/images/Founders/tanshuk.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Vultus-Go",
+          "subtitle": "AI-Powered Attendance Recognition",
+          "body": "Vultus-Go is an AI-powered facial recognition attendance system designed to automatically record attendance through cameras and reduce manual processes.",
+          "meta": "AI & Automation",
+          "image": {
+            "public_id": "static:/images/startups/vultus-go.webp",
+            "secure_url": "/images/startups/vultus-go.webp"
+          },
+          "people": [
+            {
+              "name": "Aashish Kumar",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/aashish.webp",
+                "secure_url": "/images/Founders/aashish.webp"
+              }
+            },
+            {
+              "name": "Mayank Maharshi",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/mayank.webp",
+                "secure_url": "/images/Founders/mayank.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Nehu (DNB & CO.)",
+          "subtitle": "Creating Opportunities from Anywhere",
+          "body": "Nehu focuses on work-from-home opportunities in education and healthcare through virtual teaching and medical consultation services.",
+          "meta": "Women Empowerment",
+          "image": {
+            "public_id": "static:/images/startups/nehu.webp",
+            "secure_url": "/images/startups/nehu.webp"
+          },
+          "people": [
+            {
+              "name": "Neha Goyal",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/neha.webp",
+                "secure_url": "/images/Founders/neha.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "QuickAmbu",
+          "subtitle": "Emergency Care, Faster",
+          "body": "QuickAmbu is a mobile and web-based ambulance booking and live-tracking platform designed to improve emergency veterinary healthcare access in rural areas.",
+          "meta": "HealthTech",
+          "image": {
+            "public_id": "static:/images/startups/quickambu.webp",
+            "secure_url": "/images/startups/quickambu.webp"
+          },
+          "people": [
+            {
+              "name": "Narpat Singh",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/narpat.webp",
+                "secure_url": "/images/Founders/narpat.webp"
+              }
+            },
+            {
+              "name": "Himesh Singh",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/himesh.webp",
+                "secure_url": "/images/Founders/himesh.webp"
+              }
+            },
+            {
+              "name": "Sarwar Singh",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/sarwar.webp",
+                "secure_url": "/images/Founders/sarwar.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Pushpance",
+          "subtitle": "Turning Flower Waste into Value",
+          "body": "Pushpance converts flower waste from temples, events, and markets into useful products such as incense sticks, organic compost, and decorative products.",
+          "meta": "Sustainability",
+          "image": {
+            "public_id": "static:/images/startups/pushpance.webp",
+            "secure_url": "/images/startups/pushpance.webp"
+          },
+          "people": [
+            {
+              "name": "Laxmi Kumari",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/laxmi.webp",
+                "secure_url": "/images/Founders/laxmi.webp"
+              }
+            },
+            {
+              "name": "Mahima Jangid",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/mahima.webp",
+                "secure_url": "/images/Founders/mahima.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Aryansh Agritech",
+          "subtitle": "Smart Technology for Better Soil",
+          "body": "Aryansh Agritech focuses on smart monitoring of temperature and soil moisture to create suitable conditions for earthworms and support healthier, more productive soil.",
+          "meta": "AgriTech",
+          "image": {
+            "public_id": "static:/images/startups/aryansh-agritech.webp",
+            "secure_url": "/images/startups/aryansh-agritech.webp"
+          },
+          "people": [
+            {
+              "name": "Arati",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/arati.webp",
+                "secure_url": "/images/Founders/arati.webp"
+              }
+            },
+            {
+              "name": "Jaishree Prajapat",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/jai.webp",
+                "secure_url": "/images/Founders/jai.webp"
+              }
+            },
+            {
+              "name": "Dhapa",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/dhapa.webp",
+                "secure_url": "/images/Founders/dhapa.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "LocaStay",
+          "subtitle": "Finding the Right Place, Made Simple",
+          "body": "LocaStay is an online rental platform connecting tenants with property owners through a transparent and user-friendly accommodation search system.",
+          "meta": "PropTech",
+          "image": {
+            "public_id": "static:/images/startups/locastay.webp",
+            "secure_url": "/images/startups/locastay.webp"
+          },
+          "people": [
+            {
+              "name": "Shiva",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/shiva.webp",
+                "secure_url": "/images/Founders/shiva.webp"
+              }
+            },
+            {
+              "name": "Himanshu",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/him.webp",
+                "secure_url": "/images/Founders/him.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "PartLoop",
+          "subtitle": "Giving Pre-Owned Products a New Life",
+          "body": "PartLoop is a digital marketplace enabling secure buying, selling, and exchange of pre-owned products within local communities.",
+          "meta": "Marketplace",
+          "image": {
+            "public_id": "static:/images/startups/partloop.webp",
+            "secure_url": "/images/startups/partloop.webp"
+          },
+          "people": [
+            {
+              "name": "Ankit Kumar",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/ankit2.webp",
+                "secure_url": "/images/Founders/ankit2.webp"
+              }
+            },
+            {
+              "name": "Shyam Sunder",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/shyam.webp",
+                "secure_url": "/images/Founders/shyam.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "CarePlus",
+          "subtitle": "Better Emergency Care for Animals",
+          "body": "CarePlus is a mobile and web-based ambulance booking and live-tracking platform for veterinary emergency services in rural areas.",
+          "meta": "HealthTech",
+          "image": {
+            "public_id": "static:/images/startups/careplus.webp",
+            "secure_url": "/images/startups/careplus.webp"
+          },
+          "people": [
+            {
+              "name": "Deepika",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/deepika.webp",
+                "secure_url": "/images/Founders/deepika.webp"
+              }
+            },
+            {
+              "name": "Parmeshwari",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/param.webp",
+                "secure_url": "/images/Founders/param.webp"
+              }
+            },
+            {
+              "name": "Neelam",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/neelam.webp",
+                "secure_url": "/images/Founders/neelam.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Student Mirror",
+          "subtitle": "Connecting Parents with Student Progress",
+          "body": "Student Mirror is a real-time student monitoring and progress-tracking platform for schools and parents.",
+          "meta": "EdTech",
+          "image": {
+            "public_id": "static:/images/startups/student-mirror.webp",
+            "secure_url": "/images/startups/student-mirror.webp"
+          },
+          "people": [
+            {
+              "name": "Ankit Prajapati",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/ankit.webp",
+                "secure_url": "/images/Founders/ankit.webp"
+              }
+            },
+            {
+              "name": "Murlidhar Tiwari",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/murli.webp",
+                "secure_url": "/images/Founders/murli.webp"
+              }
+            },
+            {
+              "name": "Ashok",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/ashok.webp",
+                "secure_url": "/images/Founders/ashok.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "LokArt",
+          "subtitle": "Local Art, Wider Markets",
+          "body": "LokArt is an online marketplace dedicated to promoting and selling locally produced handmade products while supporting rural artisans and traditional crafts.",
+          "meta": "Marketplace",
+          "image": {
+            "public_id": "static:/images/startups/lokart.webp",
+            "secure_url": "/images/startups/lokart.webp"
+          },
+          "people": [
+            {
+              "name": "Kavita",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/kavita.webp",
+                "secure_url": "/images/Founders/kavita.webp"
+              }
+            },
+            {
+              "name": "Anita",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/anita.webp",
+                "secure_url": "/images/Founders/anita.webp"
+              }
+            },
+            {
+              "name": "Nikita",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/nikita.webp",
+                "secure_url": "/images/Founders/nikita.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Verdora",
+          "subtitle": "Fresh Produce, Delivered Better",
+          "body": "Verdora is an online fresh produce ordering and doorstep delivery platform connecting customers with local vendors.",
+          "meta": "AgriTech",
+          "image": {
+            "public_id": "static:/images/startups/verdora.webp",
+            "secure_url": "/images/startups/verdora.webp"
+          },
+          "people": [
+            {
+              "name": "Jitender",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/jitendra.webp",
+                "secure_url": "/images/Founders/jitendra.webp"
+              }
+            },
+            {
+              "name": "Yuvraj",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/yuvraj.webp",
+                "secure_url": "/images/Founders/yuvraj.webp"
+              }
+            },
+            {
+              "name": "Chhaganlal",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/chhaganlal.webp",
+                "secure_url": "/images/Founders/chhaganlal.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Agri-X",
+          "subtitle": "AI for Healthier Crops",
+          "body": "Agri-X is an AI-powered Crop Doctor platform that helps farmers detect crop diseases, monitor crop health, and receive real-time recommendations.",
+          "meta": "AgriTech",
+          "image": {
+            "public_id": "static:/images/startups/agri-x.webp",
+            "secure_url": "/images/startups/agri-x.webp"
+          },
+          "people": [
+            {
+              "name": "Satish Kumar",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/satish-kumar.webp",
+                "secure_url": "/images/Founders/satish-kumar.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "QuesGen-AI",
+          "subtitle": "Personalized Practice with AI",
+          "body": "QuesGen-AI is an AI-driven platform that generates customized practice papers and mock tests based on students' learning levels and subjects.",
+          "meta": "AI & EdTech",
+          "image": {
+            "public_id": "static:/images/startups/quesgen-ai.webp",
+            "secure_url": "/images/startups/quesgen-ai.webp"
+          },
+          "people": [
+            {
+              "name": "Tejash",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/tejash.webp",
+                "secure_url": "/images/Founders/tejash.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "RozWork",
+          "subtitle": "Connecting People with Local Work",
+          "body": "RozWork is a labor booking platform connecting customers with skilled and unskilled local workers through a mobile application.",
+          "meta": "Employment Tech",
+          "image": {
+            "public_id": "static:/images/startups/rozwork.webp",
+            "secure_url": "/images/startups/rozwork.webp"
+          },
+          "people": [
+            {
+              "name": "Eshwar",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/eshawar.webp",
+                "secure_url": "/images/Founders/eshawar.webp"
+              }
+            },
+            {
+              "name": "Rahul Saroha",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/rahul-saroha.webp",
+                "secure_url": "/images/Founders/rahul-saroha.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "CraftoFy",
+          "subtitle": "Find the Right Professional",
+          "body": "CraftoFy is a digital marketplace connecting customers with interior designers, engineers, and skilled professionals.",
+          "meta": "Marketplace",
+          "image": {
+            "public_id": "static:/images/startups/craftofy.webp",
+            "secure_url": "/images/startups/craftofy.webp"
+          },
+          "people": [
+            {
+              "name": "Dhanraj Suthar",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/dhanraj-suthar.webp",
+                "secure_url": "/images/Founders/dhanraj-suthar.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Yantra Kisan",
+          "subtitle": "Agricultural Machinery, Made Accessible",
+          "body": "Yantra Kisan is an online platform for renting and booking agricultural machinery and equipment, helping farmers access farm technology without high ownership costs.",
+          "meta": "AgriTech",
+          "image": {
+            "public_id": "static:/images/startups/yantra-kisan.webp",
+            "secure_url": "/images/startups/yantra-kisan.webp"
+          },
+          "people": [
+            {
+              "name": "Himanshu",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/himanshu.webp",
+                "secure_url": "/images/Founders/himanshu.webp"
+              }
+            },
+            {
+              "name": "Prince",
+              "role": "Co-Founder",
+              "image": {
+                "public_id": "static:/images/Founders/prince.webp",
+                "secure_url": "/images/Founders/prince.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "WedStor",
+          "subtitle": "Your Wedding, Simplified",
+          "body": "WedStor is a comprehensive event management and wedding services platform integrating planning, vendor management, and event-related shopping.",
+          "meta": "EventTech",
+          "image": {
+            "public_id": "static:/images/startups/wedstor.webp",
+            "secure_url": "/images/startups/wedstor.webp"
+          },
+          "people": [
+            {
+              "name": "Zaahid Khan",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/zaahid-khan.webp",
+                "secure_url": "/images/Founders/zaahid-khan.webp"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Beauty & Click",
+          "subtitle": "Beauty Services, Just a Click Away",
+          "body": "Beauty & Click is an online platform for discovering and booking professional makeup artists and beauty professionals.",
+          "meta": "BeautyTech",
+          "image": {
+            "public_id": "static:/images/startups/beauty-and-click.webp",
+            "secure_url": "/images/startups/beauty-and-click.webp"
+          },
+          "people": [
+            {
+              "name": "Kiran Rao",
+              "role": "Founder",
+              "image": {
+                "public_id": "static:/images/Founders/keeran-rao.webp",
+                "secure_url": "/images/Founders/keeran-rao.webp"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
