@@ -1,7 +1,6 @@
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
-import cookieParser from "cookie-parser";
 import morgan from "morgan";
 
 import { env } from "./config/env.js";
@@ -10,6 +9,10 @@ import routes from "./routes/index.js";
 import { notFoundHandler, errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
+
+app.set("trust proxy", env.TRUST_PROXY);
+// Flat query strings only: no objects such as ?status[$ne]=x.
+app.set("query parser", "simple");
 
 /* =========================================================
    SECURITY
@@ -23,8 +26,7 @@ app.use(helmet());
 
 app.use(
   cors({
-    origin: env.FRONTEND_URL.split(",").map((url) => url.trim()),
-    credentials: true,
+    origin: env.FRONTEND_ORIGINS,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
   })
@@ -40,16 +42,8 @@ app.use(globalLimiter);
    BODY PARSERS
 ========================================================= */
 
+// JSON only: a plain HTML form on another site cannot send it.
 app.use(express.json({ limit: "1mb" }));
-
-app.use(
-  express.urlencoded({
-    extended: true,
-    limit: "1mb",
-  })
-);
-
-app.use(cookieParser());
 
 /* =========================================================
    REQUEST LOGGER

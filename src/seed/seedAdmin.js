@@ -14,13 +14,16 @@ const seed = async () => {
       process.exit(1);
     }
 
-    await mongoose.connect(env.MONGODB_URI);
+    mongoose.set("autoIndex", false);
+    mongoose.set("autoCreate", false);
+    await mongoose.connect(env.MONGODB_URI, { autoIndex: false, autoCreate: false });
     logger.info("Connected to MongoDB for admin seeding...");
 
     const existingAdmin = await Admin.findOne({ email });
     if (existingAdmin) {
       logger.info(`Admin user with email ${email} already exists. No actions required.`);
     } else {
+      await Admin.createIndexes();
       await Admin.create({
         name,
         email,

@@ -56,11 +56,24 @@ const RICH_TEXT_OPTIONS = {
 
 export const sanitizeRichText = (html) => sanitizeHtml(String(html || ""), RICH_TEXT_OPTIONS).trim();
 
-export const stripHtml = (html) =>
-  sanitizeHtml(String(html || ""), { allowedTags: [], allowedAttributes: {} })
-    .replace(/&nbsp;/g, " ")
-    .replace(/\s+/g, " ")
+const ENTITIES = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&amp;": "&" };
+const BLOCK_END = /<\/(?:p|div|h[1-6]|li|blockquote|pre|figcaption)>|<br\s*\/?>/gi;
+
+/*
+ * Plain text with line breaks kept. sanitize-html escapes its output, but
+ * this text is rendered as text, so it is unescaped again.
+ */
+export const toPlainText = (html) =>
+  sanitizeHtml(String(html || "").replace(BLOCK_END, "$&\n"), { allowedTags: [], allowedAttributes: {} })
+    .replace(/&(?:lt|gt|quot|amp);/g, (entity) => ENTITIES[entity])
+    .replace(/&nbsp;|\u00a0/g, " ")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
+
+/* Plain text on a single line, for excerpts, slugs and emptiness checks. */
+export const stripHtml = (html) => toPlainText(html).replace(/\s+/g, " ").trim();
 
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

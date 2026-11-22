@@ -2,7 +2,7 @@ import { BlogService } from "../services/blog.service.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { HTTP_STATUS } from "../constants/httpStatusCodes.js";
-import { pageParams } from "../utils/pagination.js";
+import { pageParams, queryText } from "../utils/pagination.js";
 
 const visitorOf = (req) =>
   typeof req.query.visitorId === "string" && req.query.visitorId.length <= 100
@@ -27,7 +27,14 @@ export class BlogController {
 
   static getAdminPosts = asyncHandler(async (req, res) => {
     const { page, limit } = pageParams(req.query);
-    const { posts, total } = await BlogService.getAdminPosts({ ...req.query, page, limit });
+    const { posts, total } = await BlogService.getAdminPosts({
+      search: queryText(req.query.search),
+      status: queryText(req.query.status),
+      type: queryText(req.query.type),
+      posting: queryText(req.query.posting),
+      page,
+      limit,
+    });
     return ApiResponse.paginated(res, "Posts retrieved", posts, { page, limit, total });
   });
 

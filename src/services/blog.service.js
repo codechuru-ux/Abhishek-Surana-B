@@ -7,7 +7,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants/httpStatusCodes.js";
 import { REACTION_TYPES } from "../constants/index.js";
 import { uniqueSlug, calculateReadingTime } from "../utils/slugify.js";
-import { sanitizeRichText, stripHtml } from "../utils/sanitize.js";
+import { sanitizeRichText, stripHtml, toPlainText } from "../utils/sanitize.js";
 import { MediaService } from "./media.service.js";
 import { SiteService } from "./site.service.js";
 
@@ -40,8 +40,8 @@ const normalise = (data) => {
   const post = { ...data };
 
   if (post.type === "update") {
-    post.content = stripHtml(post.content);
-    post.excerpt = post.content.slice(0, 200);
+    post.content = toPlainText(post.content);
+    post.excerpt = stripHtml(post.content).slice(0, 200);
     post.readingTimeMinutes = 1;
   } else {
     post.content = sanitizeRichText(post.content);
@@ -164,11 +164,13 @@ export class BlogService {
     if (type === "article") base.type = { $ne: "update" };
     if (posting) base.posting = new mongoose.Types.ObjectId(posting);
 
-    const showPinned = !cursor && !posting && type === "all";
-    const pinned = showPinned ? await Blog.findOne({ ...base, isPinned: true }).lean() : null;
+    // The pinned post leads the first page, so it is left out of every page of the list.
+    const hasPinSlot = !posting && type === "all";
+    const pinnedPost = hasPinSlot ? await Blog.findOne({ ...base, isPinned: true }).lean() : null;
+    const pinned = cursor ? null : pinnedPost;
 
     const query = { ...base };
-    if (pinned) query._id = { $ne: pinned._id };
+    if (pinnedPost) query._id = { $ne: pinnedPost._id };
     if (cursor) {
       const { publishedAt, id } = decodeCursor(cursor);
       query.$or = [{ publishedAt: { $lt: publishedAt } }, { publishedAt, _id: { $lt: id } }];

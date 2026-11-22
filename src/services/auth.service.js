@@ -1,49 +1,42 @@
+import crypto from "node:crypto";
+import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { Admin } from "../models/Admin.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants/httpStatusCodes.js";
 import { env } from "../config/env.js";
 
+/* Compared against when the email is unknown, so both failures take the same time. */
+let unknownAccountHash;
+
 export class AuthService {
-  static generateToken(adminId) {
-    return jwt.sign(
-      {
-        id: adminId.toString(),
-      },
-      env.JWT_SECRET,
-      {
-        expiresIn: env.JWT_EXPIRES_IN,
-      }
-    );
+  /* Changes with the password, so older tokens stop working. */
+  static passwordVersion(passwordHash) {
+    return crypto.createHmac("sha256", env.JWT_SECRET).update(passwordHash).digest("base64url").slice(0, 22);
+  }
+
+  static generateToken(admin) {
+    return jwt.sign({ id: admin._id.toString(), v: this.passwordVersion(admin.password) }, env.JWT_SECRET, {
+      expiresIn: env.JWT_EXPIRES_IN,
+    });
   }
 
   static async login(email, password) {
     const admin = await Admin.findOne({ email }).select("+password");
 
-    const isMatch = admin ? await admin.comparePassword(password) : false;
-
-    if (!isMatch) {
+    if (!admin) {
+      unknownAccountHash ??= bcrypt.hash("no-such-account", 12);
+      await bcrypt.compare(password, await unknownAccountHash);
+      throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Invalid credentials");
+    }
+    if (!(await admin.comparePassword(password))) {
       throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Invalid credentials");
     }
 
-    const token = this.generateToken(admin._id);
-
+    const token = this.generateToken(admin);
     const adminObject = admin.toObject();
     delete adminObject.password;
 
-    return {
-      admin: adminObject,
-      token,
-    };
-  }
-
-  static getCookieOptions() {
-    return {
-      httpOnly: true,
-      secure: env.NODE_ENV === "production",
-      sameSite: env.NODE_ENV === "production" ? "none" : "lax",
-      maxAge: env.COOKIE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000,
-      path: "/",
-    };
+    return { admin: adminObject, token };
   }
 }

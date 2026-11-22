@@ -8,20 +8,15 @@
 import fs from "node:fs/promises";
 import mongoose from "mongoose";
 import { env } from "../config/env.js";
+import { databaseHost, isLocalDatabase } from "../utils/database.js";
 import { runRedesignMigration } from "./redesign.js";
 
 const args = process.argv.slice(2);
 const apply = args.includes("--apply");
 const confirmHost = args.find((arg) => arg.startsWith("--confirm-host="))?.split("=")[1];
 
-const host = (() => {
-  try {
-    return new URL(env.MONGODB_URI.replace(/^mongodb(\+srv)?:/, "http:")).hostname;
-  } catch {
-    return "unknown";
-  }
-})();
-const isLocal = ["localhost", "127.0.0.1", "::1"].includes(host);
+const host = databaseHost(env.MONGODB_URI);
+const isLocal = isLocalDatabase(env.MONGODB_URI);
 
 console.log(`Target database host: ${host}`);
 console.log(apply ? "Mode: APPLY" : "Mode: dry run (no changes). Use --apply to write.");
@@ -33,7 +28,14 @@ if (apply && !isLocal && confirmHost !== host) {
   process.exit(1);
 }
 
-await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
+// Connecting must write nothing. Indexes are created explicitly, and only by --apply.
+mongoose.set("autoIndex", false);
+mongoose.set("autoCreate", false);
+await mongoose.connect(env.MONGODB_URI, {
+  autoIndex: false,
+  autoCreate: false,
+  serverSelectionTimeoutMS: 8000,
+});
 
 try {
   const report = await runRedesignMigration({ apply });

@@ -1,11 +1,14 @@
 import mongoose from "mongoose";
 import { env } from "./env.js";
 import { logger } from "./logger.js";
-
-let isConnected = false;
+import { isLocalDatabase } from "../utils/database.js";
 
 export const connectDB = async (retryCount = 5, delayMs = 5000) => {
   let attempts = 0;
+  // Starting the server must never change the schema of a remote database: the migration does that.
+  const manageSchema = env.NODE_ENV !== "production" && isLocalDatabase(env.MONGODB_URI);
+  mongoose.set("autoIndex", manageSchema);
+  mongoose.set("autoCreate", manageSchema);
 
   while (attempts < retryCount) {
     try {
@@ -13,11 +16,11 @@ export const connectDB = async (retryCount = 5, delayMs = 5000) => {
       logger.info(`Connecting to MongoDB (Attempt ${attempts}/${retryCount})...`);
 
       const conn = await mongoose.connect(env.MONGODB_URI, {
-        autoIndex: env.NODE_ENV !== "production",
+        autoIndex: manageSchema,
+        autoCreate: manageSchema,
         serverSelectionTimeoutMS: 5000,
       });
 
-      isConnected = true;
       logger.info(`MongoDB connected: ${conn.connection.name}`);
       return conn;
     } catch (error) {
@@ -33,7 +36,6 @@ export const connectDB = async (retryCount = 5, delayMs = 5000) => {
 };
 
 mongoose.connection.on("disconnected", () => {
-  isConnected = false;
   logger.warn("MongoDB connection lost. Reconnecting...");
 });
 
@@ -41,4 +43,4 @@ mongoose.connection.on("error", (err) => {
   logger.error(`MongoDB connection runtime error: ${err.message}`);
 });
 
-export const isDbConnected = () => isConnected;
+export const isDbConnected = () => mongoose.connection.readyState === 1;

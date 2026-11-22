@@ -3,7 +3,7 @@ import { ReactionService } from "../services/reaction.service.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { HTTP_STATUS } from "../constants/httpStatusCodes.js";
-import { pageParams } from "../utils/pagination.js";
+import { pageParams, queryText } from "../utils/pagination.js";
 
 const visitorOf = (req) =>
   typeof req.query.visitorId === "string" ? req.query.visitorId.slice(0, 100) : null;
@@ -27,7 +27,12 @@ export class CommentController {
 
   static listAdmin = asyncHandler(async (req, res) => {
     const { page, limit } = pageParams(req.query);
-    const { comments, total } = await CommentService.getAdminComments({ ...req.query, page, limit });
+    const { comments, total } = await CommentService.getAdminComments({
+      status: queryText(req.query.status),
+      blogId: queryText(req.query.blogId),
+      page,
+      limit,
+    });
     return ApiResponse.paginated(res, "Comments retrieved", comments, { page, limit, total });
   });
 

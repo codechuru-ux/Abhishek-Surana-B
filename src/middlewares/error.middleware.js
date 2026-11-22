@@ -27,7 +27,8 @@ export const errorHandler = (err, req, res, next) => {
       statusCode = HTTP_STATUS.UNPROCESSABLE_ENTITY;
       message = "Database validation failed";
       errors = Object.values(err.errors).map((e) => ({ field: e.path, message: e.message }));
-    } else if (err.type === "entity.parse.failed" || err.type === "entity.too.large") {
+    } else if (err.status >= 400 && err.status < 500) {
+      // Raised by Express itself: bad JSON, oversized body, undecodable address.
       statusCode = HTTP_STATUS.BAD_REQUEST;
       message = "The request could not be read";
     } else if (err.name === "JsonWebTokenError") {

@@ -1,4 +1,5 @@
 import { Admin } from "../models/Admin.js";
+import { AuthService } from "../services/auth.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -42,6 +43,8 @@ export class AdminController {
     admin.password = newPassword;
     await admin.save();
 
-    return ApiResponse.success(res, "Password changed successfully");
+    return ApiResponse.success(res, "Password changed successfully", {
+      token: AuthService.generateToken(admin),
+    });
   });
 }

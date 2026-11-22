@@ -9,6 +9,9 @@ import { Initiative } from "../models/Initiative.js";
 import { Gallery } from "../models/Gallery.js";
 import { Testimonial } from "../models/Testimonial.js";
 import { Profile } from "../models/Profile.js";
+import { Admin } from "../models/Admin.js";
+import { Comment } from "../models/Comment.js";
+import { Reaction } from "../models/Reaction.js";
 import { uniqueSlug } from "../utils/slugify.js";
 import { plainTextToHtml } from "../utils/sanitize.js";
 import {
@@ -22,9 +25,44 @@ import {
 const isEmpty = (value) =>
   value === undefined || value === null || value === "" || (Array.isArray(value) && !value.length);
 
+/* Existing duplicates that would make a unique index fail. Empty blog/initiative slugs are filled below. */
+async function findUniqueConflicts() {
+  const filledSlug = { slug: { $type: "string", $ne: "" } };
+  const rules = [
+    [Blog, { slug: "$slug" }, filledSlug],
+    [Initiative, { slug: "$slug" }, filledSlug],
+    [Posting, { slug: "$slug" }, {}],
+    [Admin, { email: "$email" }, {}],
+    [Profile, { isSingleton: "$isSingleton" }, {}],
+    [Reaction, { blog: "$blog", visitorId: "$visitorId" }, {}],
+  ];
+  const conflicts = [];
+  for (const [Model, key, filter] of rules) {
+    const groups = await Model.collection
+      .aggregate([
+        { $match: filter },
+        { $group: { _id: key, n: { $sum: 1 } } },
+        { $match: { n: { $gt: 1 } } },
+      ])
+      .toArray();
+    if (groups.length) {
+      conflicts.push(
+        `${Model.modelName}: ${groups.length} duplicate value(s) of ${Object.keys(key).join(" + ")}`
+      );
+    }
+  }
+  return conflicts;
+}
+
 export async function runRedesignMigration({ apply = false } = {}) {
   const report = { apply, changes: [], warnings: [], unmapped: [] };
   const change = (message) => report.changes.push(message);
+
+  const conflicts = await findUniqueConflicts();
+  if (apply && conflicts.length) {
+    throw new Error(`Nothing was changed. Resolve these duplicates first: ${conflicts.join("; ")}`);
+  }
+  conflicts.forEach((conflict) => report.warnings.push(`BLOCKS APPLY: ${conflict}`));
 
   const write = async (fn) => {
     if (apply) await fn();
@@ -228,7 +266,9 @@ export async function runRedesignMigration({ apply = false } = {}) {
   /* New indexes (autoIndex is off in production). Creating indexes never drops data. */
   await write(() =>
     Promise.all(
-      [Blog, Posting, Initiative, Gallery, Testimonial, Profile].map((Model) => Model.createIndexes())
+      [Blog, Posting, Initiative, Gallery, Testimonial, Profile, Admin, Comment, Reaction].map((Model) =>
+        Model.createIndexes()
+      )
     )
   );
 

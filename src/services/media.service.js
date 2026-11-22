@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { cloudinary } from "../config/cloudinary.js";
 import { env } from "../config/env.js";
 import { logger } from "../config/logger.js";
@@ -40,17 +41,48 @@ export const collectAssets = (value, found = new Map()) => {
   return found;
 };
 
-const destroy = async (assets) => {
-  await Promise.all(
-    [...assets.entries()]
-      .filter(([publicId]) => MANAGED_PREFIXES.some((prefix) => publicId.startsWith(prefix)))
-      .map(async ([publicId, resourceType]) => {
-        try {
-          await cloudinary.uploader.destroy(publicId, { resource_type: resourceType, invalidate: true });
-        } catch (error) {
-          logger.error(`Cloudinary deletion failed [${publicId}]: ${error.message}`);
+/*
+ * Assets that no document references any more. The migration copies images
+ * between collections, and article HTML can link to an asset by URL, so every
+ * collection is searched, including legacy ones.
+ */
+const unreferenced = async (assets) => {
+  const unused = new Map(assets);
+  const collections = await mongoose.connection.db.collections();
+  for (const collection of collections) {
+    for await (const doc of collection.find({})) {
+      const text = JSON.stringify(doc);
+      for (const id of unused.keys()) {
+        if ([`"public_id":"${id}"`, `/${id}.`, `/${id}\\"`, `/${id}"`].some((ref) => text.includes(ref))) {
+          unused.delete(id);
         }
-      })
+      }
+      if (!unused.size) return unused;
+    }
+  }
+  return unused;
+};
+
+const destroy = async (assets) => {
+  const managed = [...assets].filter(([id]) => MANAGED_PREFIXES.some((prefix) => id.startsWith(prefix)));
+  if (!managed.length) return;
+
+  let unused;
+  try {
+    unused = await unreferenced(managed);
+  } catch (error) {
+    logger.error(`Media cleanup skipped, references could not be checked: ${error.message}`);
+    return;
+  }
+
+  await Promise.all(
+    [...unused].map(async ([publicId, resourceType]) => {
+      try {
+        await cloudinary.uploader.destroy(publicId, { resource_type: resourceType, invalidate: true });
+      } catch (error) {
+        logger.error(`Cloudinary deletion failed [${publicId}]: ${error.message}`);
+      }
+    })
   );
 };
 

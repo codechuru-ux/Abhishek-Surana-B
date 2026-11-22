@@ -1,10 +1,12 @@
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
+import { AuthService } from "../services/auth.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants/httpStatusCodes.js";
 import { Admin } from "../models/Admin.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
+/* Bearer token only. Cookies are ignored: browsers attach them to forged cross-site requests. */
 export const protect = asyncHandler(async (req, res, next) => {
   let token = null;
 
@@ -14,10 +16,6 @@ export const protect = asyncHandler(async (req, res, next) => {
     token = authHeader.substring(7).trim();
   }
 
-  if (!token && req.cookies?.[env.COOKIE_NAME]) {
-    token = req.cookies[env.COOKIE_NAME];
-  }
-
   if (!token) {
     throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Authentication required.");
   }
@@ -25,7 +23,7 @@ export const protect = asyncHandler(async (req, res, next) => {
   let decoded;
 
   try {
-    decoded = jwt.verify(token, env.JWT_SECRET);
+    decoded = jwt.verify(token, env.JWT_SECRET, { algorithms: ["HS256"] });
   } catch {
     throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Invalid authentication token.");
   }
@@ -34,13 +32,14 @@ export const protect = asyncHandler(async (req, res, next) => {
     throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Invalid authentication payload.");
   }
 
-  const admin = await Admin.findById(decoded.id).select("-password").lean();
+  const account = await Admin.findById(decoded.id).select("+password").lean();
 
-  if (!admin) {
-    throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Admin account not found.");
+  if (!account || decoded.v !== AuthService.passwordVersion(account.password)) {
+    throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Please sign in again.");
   }
 
-  req.admin = admin;
+  delete account.password;
+  req.admin = account;
 
   next();
 });
