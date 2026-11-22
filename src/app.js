@@ -4,13 +4,14 @@ import cors from "cors";
 import morgan from "morgan";
 
 import { env } from "./config/env.js";
+import { trustedProxies } from "./config/proxy.js";
 import { globalLimiter } from "./middlewares/rateLimiter.middleware.js";
 import routes from "./routes/index.js";
 import { notFoundHandler, errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
 
-app.set("trust proxy", env.TRUST_PROXY);
+app.set("trust proxy", trustedProxies);
 // Flat query strings only: no objects such as ?status[$ne]=x.
 app.set("query parser", "simple");
 

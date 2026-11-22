@@ -29,6 +29,11 @@ const envSchema = z
     NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
     /* Number of reverse proxies in front of the API. Too high lets clients forge their IP. */
     TRUST_PROXY: z.coerce.number().int().min(0).max(5).optional(),
+    /* Set by Render itself. */
+    RENDER: z
+      .string()
+      .optional()
+      .transform((value) => value === "true"),
     MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
     JWT_SECRET: z.string().min(8, "JWT_SECRET must be at least 8 characters long"),
     JWT_EXPIRES_IN: z.string().default("7d"),
@@ -46,7 +51,7 @@ const envSchema = z
     if (value.JWT_SECRET.length < 32) {
       problem("JWT_SECRET", "Use at least 32 random characters in production (openssl rand -hex 48)");
     }
-    if (value.TRUST_PROXY === undefined) {
+    if (value.TRUST_PROXY === undefined && !value.RENDER) {
       problem("TRUST_PROXY", "Set the number of proxies in front of the API (0 if there is none)");
     }
   });
