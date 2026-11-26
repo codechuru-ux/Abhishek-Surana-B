@@ -20,6 +20,18 @@ export const updateSiteSchema = z.object({
         .max(12)
         .optional()
         .default([]),
+      awards: z
+        .array(
+          z.object({
+            title: text(160).min(1),
+            year: optionalText(20),
+            givenBy: optionalText(160),
+            note: optionalText(400),
+          })
+        )
+        .max(20)
+        .optional()
+        .default([]),
       socialLinks: z
         .object({
           twitter: optionalHttpUrl,

@@ -18,6 +18,7 @@ const PUBLIC_FIELDS = [
   "shortBio",
   "aboutContent",
   "education",
+  "awards",
   "socialLinks",
   "footerNote",
   "officialServicesLink",

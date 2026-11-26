@@ -23,6 +23,7 @@ const profileSchema = new mongoose.Schema(
     aboutContent: { type: String, default: "" },
     biography: { type: String, default: "" },
     education: [{ degree: String, institution: String, year: String }],
+    awards: [{ title: String, year: String, givenBy: String, note: String }],
     leadershipStatement: { type: String, default: "" },
     vision: { type: String, default: "" },
     contactInfo: { officeAddress: String, email: String, phone: String },
